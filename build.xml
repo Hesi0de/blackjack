@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<project name ="Hervalet_Lenormand_habart" default="compile" basedir=".">
+    <delete dir="${basedir}/bin"/>
+    <mkdir dir="${basedir}/bin"/>
+    <property name="sources.dir" value="src"/>
+    <property name="bin.dir" value="bin"/>
+    <property name="lib.dir" value="lib"/>
+     
+<path id="classpath"> 
+	<fileset dir="${lib.dir}">
+		<include name="*.jar"/>
+	</fileset>
+	<pathelement location="${bin.dir}" />
+</path>
+
+<target name="compile" description="Compilation des classes">
+	<javac srcdir="${sources.dir}" destdir="${bin.dir}" includes="Demo.java" debug="on" optimize="off" deprecation="on" includeantruntime="false">
+		<classpath refid="classpath"/>
+	</javac>
+	<echo message="Compilation réussie."/>
+</target>
+
+
+<echo message="Initialisation de ${ant.project.name}"/>
+<delete dir="${basedir}/gen"/>
+<mkdir dir="${basedir}/gen"/>
+
+
+<target name= "run" depends="compile">
+	<java classname="Demo" fork="true">
+	<classpath refid="classpath"/>
+</java>
+	<echo message="Execution terminée."/>
+</target>
+
+<target name="javadoc">
+	<javadoc sourcepath="src" destdir="doc" >
+	<fileset dir="" defaultexcludes="yes">
+		<include name="**" />
+	</fileset>
+	</javadoc>
+</target>
+
+<jar jarfile ="Hervalet-Lenormand-Habart.jar" basedir="${bin.dir}"/>
+
+</project>
