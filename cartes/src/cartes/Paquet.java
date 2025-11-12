@@ -4,6 +4,8 @@
  */
 package cartes;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 
 /**
  *
@@ -11,27 +13,27 @@ import java.util.ArrayList;
  */
 public class Paquet extends AbstractModeleEcoutable{
     
-    private static ArrayList<Carte> cartes;
+    private ArrayList<Carte> cartes;
     
     public Paquet(){
         cartes = new ArrayList<>();
     }
     
-    public Paquet creationPaquet52(){
+    public static Paquet creationPaquet52(){
         Paquet paquet52 = new Paquet();
         for(String valeur: Carte.VALEURS52){
             for(String couleur: Carte.COULEURS){
-                cartes.add(new Carte(couleur, valeur));
+                paquet52.cartes.add(new Carte(couleur, valeur));
             }
         }
         return paquet52;
     }
     
-    public Paquet creationPaquet32(){
+    public static Paquet creationPaquet32(){
         Paquet paquet32 = new Paquet();
         for(String valeur: Carte.VALEURS32){
             for(String couleur: Carte.COULEURS){
-                cartes.add(new Carte(couleur, valeur));
+                paquet32.cartes.add(new Carte(couleur, valeur));
             }
         }
         return paquet32;
@@ -43,5 +45,35 @@ public class Paquet extends AbstractModeleEcoutable{
             System.out.println(c);
         }
         return "";
+    }
+
+    public Carte piocher(){
+        if (cartes.isEmpty()) return null;
+        return cartes.remove(0);
+    }
+
+    public void ajouteCarte(Carte c){
+        cartes.add(c);
+        fireChangement();
+    }
+
+    public Carte retirerCarte() {
+        if (cartes.isEmpty()) return null;
+        Carte c = cartes.remove(cartes.size() - 1);
+        fireChangement();
+        return c;
+    }
+
+    public void melanger(){
+        Collections.shuffle(cartes);
+        fireChangement();
+    }
+
+    public int taille(){
+        return cartes.size();
+    }
+
+    public ArrayList<Carte> getCartes() {
+        return cartes;
     }
 }
