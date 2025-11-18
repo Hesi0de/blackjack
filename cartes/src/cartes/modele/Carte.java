@@ -34,6 +34,23 @@ public class Carte {
     public String getValeur() {
         return valeur;
     }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if(this == obj){
+            return true;
+        }
+        if (!(obj instanceof Carte)){
+     return false;
+    }
+        Carte autre = (Carte) obj;
+        return this.couleur.equals(autre.couleur) && this.valeur.equals(autre.valeur);
+    }
+
+    @Override
+    public int hashCode() {
+        return (couleur + valeur).hashCode();
+    }
 
   
 }
