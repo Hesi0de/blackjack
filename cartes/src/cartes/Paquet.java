@@ -6,6 +6,8 @@ package cartes;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Random;
+import java.util.List;
 
 /**
  *
@@ -14,6 +16,8 @@ import java.util.Collections;
 public class Paquet extends AbstractModeleEcoutable{
     
     private ArrayList<Carte> cartes;
+    
+    private Random random = new Random();
     
     public Paquet(){
         cartes = new ArrayList<>();
@@ -75,5 +79,29 @@ public class Paquet extends AbstractModeleEcoutable{
 
     public ArrayList<Carte> getCartes() {
         return cartes;
+    }
+    
+    public void ajouterDessous(Carte carte) {
+    cartes.add(0, carte);
+    fireChangement();
+}
+
+    public Carte tirerAlea() {
+        if (cartes.isEmpty()) return null;
+        int index = random.nextInt(cartes.size());
+        Carte c = cartes.remove(index);
+        fireChangement();
+        return c;
+    }
+
+    public void couper() {
+        if (cartes.size() <= 6) return; // Trop petit pour couper
+        int position = 3 + random.nextInt(cartes.size() - 6);
+        List<Carte> haut = new ArrayList<>(cartes.subList(0, position));
+        List<Carte> bas = new ArrayList<>(cartes.subList(position, cartes.size()));
+        cartes.clear();
+        cartes.addAll(bas);
+        cartes.addAll(haut);
+        fireChangement();
     }
 }
