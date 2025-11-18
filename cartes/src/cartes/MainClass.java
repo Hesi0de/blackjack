@@ -4,6 +4,8 @@
  */
 package cartes;
 
+import cartes.modele.Paquet;
+
 /**
  *
  * @author hervale211

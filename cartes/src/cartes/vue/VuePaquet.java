@@ -1,7 +1,7 @@
 package cartes.vue;
 
-import cartes.EcouteurModele;
-import cartes.Paquet;
+import cartes.modele.EcouteurModele;
+import cartes.modele.Paquet;
 
 public class VuePaquet implements EcouteurModele{
 
