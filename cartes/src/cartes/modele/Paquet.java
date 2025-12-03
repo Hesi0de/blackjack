@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package cartes.modele;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -9,10 +6,7 @@ import java.util.Collections;
 import java.util.Random;
 import java.util.List;
 
-/**
- *
- * @author hervale211
- */
+
 public class Paquet extends AbstractModeleEcoutable{
     
     private ArrayList<Carte> cartes;
@@ -23,26 +17,7 @@ public class Paquet extends AbstractModeleEcoutable{
         cartes = new ArrayList<>();
     }
     
-    public static Paquet creationPaquet52(){
-        Paquet paquet52 = new Paquet();
-        for(String valeur: Carte.VALEURS52){
-            for(String couleur: Carte.COULEURS){
-                paquet52.cartes.add(new Carte(couleur, valeur));
-            }
-        }
-        return paquet52;
-    }
-    
-    public static Paquet creationPaquet32(){
-        Paquet paquet32 = new Paquet();
-        for(String valeur: Carte.VALEURS32){
-            for(String couleur: Carte.COULEURS){
-                paquet32.cartes.add(new Carte(couleur, valeur));
-            }
-        }
-        return paquet32;
-    }
-    
+  
     @Override
     public String toString(){
         for(Carte c: cartes){

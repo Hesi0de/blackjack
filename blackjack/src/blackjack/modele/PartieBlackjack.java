@@ -1,53 +1,66 @@
 package blackjack.modele;
 
-import java.util.ArrayList;
+import blackjack.modele.etat.*;
+import cartes.modele.Paquet;
+import cartes.modele.Carte;
+import cartes.util.FabriqueJeu52;
 
 public class PartieBlackjack {
-
-    private cartes.modele.Paquet deck;
-    private ArrayList<Joueur> joueurs;
+    
+    private EtatPartie etatCourant;
+    private Paquet paquet;
+    
+    private Joueur joueur; 
     private Banque banque;
+    
+    public PartieBlackjack() {
+        // Initialisation
+        FabriqueJeu52 fabrique = new FabriqueJeu52();
+        this.paquet = fabrique.creerPaquet();
+        this.paquet.melanger();
+        
+        //déclarer joueur
+        this.joueur = new Joueur("Joueur 1");
+        this.banque = new Banque();
 
-    public PartieBlackjack(int nbJoueurs) {
-        deck = cartes.modele.Paquet.creationPaquet52();
-        deck.melanger();
-
-        joueurs = new ArrayList<>();
-
-        for (int i = 1; i <= nbJoueurs; i++) {
-            joueurs.add(new Joueur("Joueur " + i));
-        }
-
-        banque = new Banque();
-
-        distribuerInitiale();
+        // État initial :
+        this.etatCourant = new EtatDistribution(this);
     }
 
-    private void distribuerInitiale() {
-        for (Joueur j : joueurs) {
-            j.getMain().ajouter(deck.retirerCarte());
-            j.getMain().ajouter(deck.retirerCarte());
-        }
-
-        banque.getMain().ajouter(deck.retirerCarte());
-        banque.getMain().ajouter(deck.retirerCarte());
+    // --- Méthode de changement d'état (Pattern State) ---
+    public void setEtat(EtatPartie nouvelEtat) {
+        this.etatCourant = nouvelEtat;
+        // Optionnel : Notifier la vue que l'état a changé (Observer Pattern)
+        System.out.println(">>> Changement d'état : " + nouvelEtat.getClass().getSimpleName());
+        //fireChange();
     }
 
-    public void hit(Joueur j) {
-        j.getMain().ajouter(deck.retirerCarte());
+    public EtatPartie getEtatPartie(){
+        return etatCourant;
     }
 
-    public void tourBanque() {
-        while (banque.doitTirer()) {
-            banque.getMain().ajouter(deck.retirerCarte());
-        }
+    // --- Délégation des actions à l'état courant ---
+    public void miser(double montant) {
+        etatCourant.miser(montant);
     }
 
-    public Banque getBanque() {
-        return banque;
+    public void lancerDistribution() {
+        etatCourant.distribuerCarte();
     }
 
-    public ArrayList<Joueur> getJoueurs() {
-        return joueurs;
+    public void joueurTire() {
+        etatCourant.tirerCarte();
     }
+
+    public void joueurReste() {
+        etatCourant.rester();
+    }
+
+    // --- Méthodes utilitaires pour les Etats ---
+    public Carte piocher() {
+        return paquet.piocher();
+    }
+    
+    public Joueur getJoueur() { return joueur; }
+    public Joueur getBanque() { return banque; }
 }
