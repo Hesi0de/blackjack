@@ -1,0 +1,11 @@
+{
+  "java.project.sourcePaths": [
+    "cartes/src",
+    "blackjack/src",
+    "blackjack",
+    "cartes"
+  ],
+  "java.project.referencedLibraries": [
+    "cartes/build/classes/**/*.class"
+  ]
+}
