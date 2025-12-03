@@ -4,7 +4,6 @@
  */
 package cartes.modele;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Random;
 import java.util.List;

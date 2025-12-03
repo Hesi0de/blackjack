@@ -1,15 +1,16 @@
 package blackjack.modele;
 
 import java.util.ArrayList;
+import cartes.modele.Paquet;
 
 public class PartieBlackjack {
 
-    private cartes.modele.Paquet deck;
+    private Paquet deck;
     private ArrayList<Joueur> joueurs;
     private Banque banque;
 
     public PartieBlackjack(int nbJoueurs) {
-        deck = cartes.modele.Paquet.creationPaquet52();
+        deck = Paquet.creationPaquet52();
         deck.melanger();
 
         joueurs = new ArrayList<>();

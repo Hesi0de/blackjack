@@ -7,7 +7,7 @@ public class Banque extends Joueur {
     }
 
     public boolean doitTirer() {
-        return getMain().getValeur() <= 17;
+        return getMain().getValeurMainTotale() <= 17;
     }
     
 

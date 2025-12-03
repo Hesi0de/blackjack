@@ -7,8 +7,11 @@ public class Joueur {
     private boolean aFini;
 
     public Joueur(String nom) {
+
+        MainJoueurConcrete tmp = new MainJoueurConcrete();
+
         this.nom = nom;
-        this.main = new MainJoueur();
+        this.main = new MainJoueurSecrete(tmp);
         this.aFini = false;
     }
 
@@ -26,5 +29,10 @@ public class Joueur {
 
     public void finirTour() {
         aFini = true;
+    }
+
+    // True si la main depasse 21 et donc que le joueur a perdu et false si la main est inferieur a 21
+    public boolean isLoose(){
+        return this.main.depasse();
     }
 }
