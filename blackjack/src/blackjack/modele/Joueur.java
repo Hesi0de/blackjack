@@ -1,6 +1,6 @@
 package blackjack.modele;
 
-public class Joueur {
+public class Joueur{
 
     private String nom;
     private MainJoueur main;
@@ -20,19 +20,22 @@ public class Joueur {
     }
 
     public MainJoueur getMain() {
-        return main;
+        return this.main;
     }
 
     public boolean aFini() {
-        return aFini;
+        return this.aFini;
     }
 
     public void finirTour() {
-        aFini = true;
+        this.aFini = true;
     }
 
     // True si la main depasse 21 et donc que le joueur a perdu et false si la main est inferieur a 21
     public boolean isLoose(){
         return this.main.depasse();
     }
+
+
+
 }

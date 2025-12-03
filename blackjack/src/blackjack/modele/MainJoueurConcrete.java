@@ -12,6 +12,11 @@ public class MainJoueurConcrete implements MainJoueur{
     }
 
     @Override
+    public int getNBCarte(){
+        return this.cartes.taille();
+    }
+
+    @Override
     public void ajouter(Carte c) {
         cartes.ajouteCarte(c);
     }

@@ -1,12 +1,15 @@
 package blackjack.modele;
 
+import cartes.modele.Carte;
 import cartes.modele.Paquet;
 
 public interface MainJoueur {
     
-    public void ajouter(cartes.modele.Carte c);
+    public void ajouter(Carte c);
 
     public Paquet getCartes();
+
+    public int getNBCarte();
 
     public int getValeurMainTotale();
 

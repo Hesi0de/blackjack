@@ -16,6 +16,11 @@ public class MainJoueurSecrete implements MainJoueur{
     public void ajouter(Carte c) {
         this.mainJ.ajouter(c);
     }
+
+    @Override
+    public int getNBCarte(){
+        return this.mainJ.getNBCarte();
+    }
     
     @Override
     public Paquet getCartes() {
