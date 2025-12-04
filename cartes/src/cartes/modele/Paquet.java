@@ -1,21 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package cartes.modele;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Random;
+
+
 import java.util.List;
 
 /**
  *
  * @author hervale211
  */
-public class Paquet extends AbstractModeleEcoutable {
-
+public class Paquet extends AbstractModeleEcoutable{
+    
     private ArrayList<Carte> cartes;
 
     private Random random = new Random();
@@ -23,38 +22,38 @@ public class Paquet extends AbstractModeleEcoutable {
     public Paquet() {
         cartes = new ArrayList<>();
     }
-
-    public static Paquet creationPaquet52() {
+    
+    public static Paquet creationPaquet52(){
         Paquet paquet52 = new Paquet();
-        for (String valeur : Carte.VALEURS52) {
-            for (String couleur : Carte.COULEURS) {
+        for(String valeur: Carte.VALEURS52){
+            for(String couleur: Carte.COULEURS){
                 paquet52.cartes.add(new Carte(couleur, valeur));
             }
         }
         return paquet52;
     }
-
-    public static Paquet creationPaquet32() {
+    
+    public static Paquet creationPaquet32(){
         Paquet paquet32 = new Paquet();
-        for (String valeur : Carte.VALEURS32) {
-            for (String couleur : Carte.COULEURS) {
+        for(String valeur: Carte.VALEURS32){
+            for(String couleur: Carte.COULEURS){
                 paquet32.cartes.add(new Carte(couleur, valeur));
             }
         }
         return paquet32;
     }
-
+    
     @Override
-    public String toString() {
-        for (Carte c : cartes) {
-            System.out.println(c);
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        for(Carte c: cartes){
+            sb.append(c.toString()).append("\n");
         }
-        return "";
+        return sb.toString();
     }
 
-    public Carte piocher() {
-        if (cartes.isEmpty())
-            return null;
+    public Carte piocher(){
+        if (cartes.isEmpty()) return null;
         fireChangement();
         return cartes.remove(0);
     }

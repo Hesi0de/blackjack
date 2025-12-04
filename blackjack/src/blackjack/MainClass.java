@@ -1,23 +1,23 @@
+// blackjack/src/blackjack/MainClass.java
 package blackjack;
 
-import blackjack.modele.Joueur;
 import blackjack.modele.PartieBlackjack;
+import blackjack.controleur.ControleurBlackjack;
+//import de jb
 
 public class MainClass {
     public static void main(String[] args) {
+        // 1. Création du Modèle (Moteur de jeu)
+        PartieBlackjack modele = new PartieBlackjack();
 
-        PartieBlackjack partie = new PartieBlackjack(1);
+        // 2. Création de la Vue (Interface graphique)
+        // (Elle a besoin du modèle pour afficher les cartes via Observer, souvent)
+        //VueBlackjackGraphique vue = new VueBlackjackGraphique(modele);
 
-        Joueur joueur = partie.getJoueurs().get(0);
+        // 3. Création du Contrôleur (Le lien entre les deux)
+        //ControleurBlackjack controleur = new ControleurBlackjack(modele, vue);
 
-        System.out.println("Valeur joueur : " + joueur.getMain().getValeur());
-        System.out.println("Valeur banque : " + partie.getBanque().getMain().getValeur());
-
-        partie.hit(joueur);
-
-        System.out.println("Après Hit -> Valeur joueur : " + joueur.getMain().getValeur());
-
-        partie.tourBanque();
-        System.out.println("Fin banque -> " + partie.getBanque().getMain().getValeur());
+        // 4. Lancement
+        //vue.afficher();
     }
 }
