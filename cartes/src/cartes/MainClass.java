@@ -4,20 +4,27 @@
  */
 package cartes;
 
-import cartes.modele.Paquet;
+
+import cartes.vue.FenetreJeu;;
 
 /**
  *
  * @author hervale211
  */
 public class MainClass {
-    public static void main(String[] args){
-        Paquet p = new Paquet();
-        p.creationPaquet52();
-        System.out.println(p);
-        
-        Paquet p32 = new Paquet();
-        p32.creationPaquet32();
-        System.out.println(p32);
+    public static void main(String[] args) {
+        /*
+         * Paquet p = new Paquet();
+         * p.creationPaquet52();
+         * System.out.println(p);
+         * 
+         * Paquet p32 = new Paquet();
+         * p32.creationPaquet32();
+         * System.out.println(p32);
+         */
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            new FenetreJeu();
+        });
+
     }
 }

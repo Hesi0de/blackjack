@@ -1,9 +1,12 @@
 package cartes.vue;
 
+import javax.swing.*;
+import java.awt.*;
+
 import cartes.modele.EcouteurModele;
 import cartes.modele.Paquet;
 
-public class VuePaquet implements EcouteurModele{
+public abstract class VuePaquet extends JComponent implements EcouteurModele{
 
     private Paquet paquet;
 
@@ -11,6 +14,16 @@ public class VuePaquet implements EcouteurModele{
         this.paquet = paquet;
         paquet.ajoutEcouteur(this);
     }
+
+    public Paquet getPaquet(){
+        return paquet;
+    }
+
+    public void paquetModifier(){
+        repaint();
+        revalidate();
+    }
+
 
     @Override
     public void modeleMisAJour(Object source) {
@@ -21,4 +34,8 @@ public class VuePaquet implements EcouteurModele{
         System.out.println("contenu du paquet");
         System.err.println(paquet);
     }   
+
+    @Override
+    protected abstract void paintComponent(Graphics gr);
+
 }

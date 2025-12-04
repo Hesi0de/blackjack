@@ -10,7 +10,7 @@ package cartes.modele;
  * @author hervale211
  */
 public interface EcouteurModele {
-    
+    void paquetModifier();
     public void modeleMisAJour(Object source);
     
 }
