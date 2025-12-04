@@ -23,25 +23,7 @@ public class Paquet extends AbstractModeleEcoutable{
         cartes = new ArrayList<>();
     }
     
-    public static Paquet creationPaquet52(){
-        Paquet paquet52 = new Paquet();
-        for(String valeur: Carte.VALEURS52){
-            for(String couleur: Carte.COULEURS){
-                paquet52.cartes.add(new Carte(couleur, valeur));
-            }
-        }
-        return paquet52;
-    }
-    
-    public static Paquet creationPaquet32(){
-        Paquet paquet32 = new Paquet();
-        for(String valeur: Carte.VALEURS32){
-            for(String couleur: Carte.COULEURS){
-                paquet32.cartes.add(new Carte(couleur, valeur));
-            }
-        }
-        return paquet32;
-    }
+
     
     @Override
     public String toString(){

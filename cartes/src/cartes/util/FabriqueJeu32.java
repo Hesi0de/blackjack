@@ -11,7 +11,6 @@ public class FabriqueJeu32 extends FabriqueJeu {
         String[] valeurs = { "7", "8", "9", "10", "Valet", "Dame", "Roi", "As" };
         for (String c : couleurs) {
             for (String v : valeurs) {
-                // 32 pas 52 mais pas besoin de faire 2 enums
                 paquet.ajouteCarte(new Carte(v, c));
             }
         }

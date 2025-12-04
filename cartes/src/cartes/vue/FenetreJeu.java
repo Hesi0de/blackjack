@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import cartes.controleur.*;
 import cartes.modele.*;
+import cartes.util.FabriqueJeu;
+import cartes.util.FabriqueJeu52;
 
 public class FenetreJeu extends JFrame {
 
@@ -15,8 +17,8 @@ public class FenetreJeu extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-
-        Paquet pioche = Paquet.creationPaquet52(); 
+        FabriqueJeu fabrique52 = new FabriqueJeu52();
+        Paquet pioche = fabrique52.creerPaquet(); 
         Paquet main = new Paquet(); 
         Paquet defausse = new Paquet(); 
 
