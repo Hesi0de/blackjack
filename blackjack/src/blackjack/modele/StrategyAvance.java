@@ -3,7 +3,7 @@ package blackjack.modele;
 public class StrategyAvance implements InterfaceStrategy{
 
     @Override
-    public boolean doitTiree(int valeurDesCarteEnMain, Joueur joueur){
+    public boolean doitTirer(int valeurDesCarteEnMain, Joueur joueur){
         if(valeurDesCarteEnMain >= 17){
             return false;
         }

@@ -15,6 +15,8 @@ public class Joueur{
         this.aFini = false;
     }
 
+    /////// Fonctions utilitaires basiques ///////
+
     public String getNom() {
         return nom;
     }
@@ -31,13 +33,11 @@ public class Joueur{
         this.aFini = true;
     }
 
-    // True si la main depasse 21 et donc que le joueur a perdu et false si la main est inferieur a 21
     public boolean isLoose(){
         return this.main.depasse();
     }
 
     public void recevoirCarte(CarteBlackjack c) {
-        // On suppose que l'interface MainJoueur a une méthode "ajouter"
         this.main.ajouter(c); 
     }
 

@@ -17,15 +17,19 @@ public class EtatJoueur extends EtatPartie {
         Carte c = partie.piocher();
         CarteBlackjack cb = new CarteBlackjack(c);
         
-        // CORRECTION ICI : Accès via getMain()
         partie.getJoueur().getMain().ajouter(cb);
         
-        // Vérification de défaite
         if (partie.getJoueur().isLoose()) {
             System.out.println("Le joueur a perdu (Bust) !");
-            // partie.setEtat(new EtatFinPartie(partie));
+            partie.setEtat(new EtatFinPartie(partie));
         }
     }
+
+    public void rester(){
+        System.out.println("le joueur stand");
+
+        partie.setEtat(new EtatTourBanque(partie));
+        partie.getEtatPartie().terminerTour();
+    }
     
-    // ... méthode rester ...
 }

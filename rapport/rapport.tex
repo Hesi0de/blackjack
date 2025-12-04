@@ -1,0 +1,198 @@
+\documentclass[a4paper,11pt]{article}
+
+% --- PAQUETS ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}     % Pour les images
+\usepackage{listings}     % Pour le code source
+\usepackage{xcolor}       % Pour les couleurs
+\usepackage{hyperref}     % Pour les liens cliquables
+\usepackage{geometry}     % Pour les marges
+\usepackage{titlesec}     % Pour les titres
+
+% --- CONFIGURATION DES MARGES ---
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+
+% --- CONFIGURATION DU CODE ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% --- PAGE DE TITRE ---
+\title{
+    \vspace{2cm}
+    \textbf{\Huge Méthodes de conceptions} \\
+    \vspace{0.5cm}
+    \Large Conception d'une librairie de Cartes et d'un jeu de Blackjack
+    \vspace{2cm}
+}
+\author{
+    \textbf{Auteurs :} \\
+    Jean-Baptiste Lenormand \\
+    Nicolas Hervalet\\
+    Pierre Habart\\
+    \vspace{1cm} \\
+    \textit{Université de Caen Normandie} \\
+    \textit{L3 Informatique - SINFL5A1}
+}
+\date{5 Décembre 2025}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+% --- TABLE DES MATIÈRES ---
+\tableofcontents
+\newpage
+
+% --- CONTENU ---
+
+\section{Introduction}
+Ce projet a pour objectif la conception et le développement d'une application de jeu de cartes, plus spécifiquement le \textbf{Blackjack}, en respectant des contraintes d'achitecture logicielle. La demande principale résidait dans la séparation entre une librairie générique, (\texttt{cartes}), réutilisable pour d'autres jeux (Belote, ect...) et l'application spécifique d'un jeux de (\texttt{blackjack}).
+
+L'accent a été mis sur la qualité logicielle : utilisation du \textbf{MVC} (Modèle-Vue-Contrôleur) et mise en œuvre de nombreux \textbf{Design Patterns} pour garantir la robustesse, l'évolutivité et la maintenabilité du code.
+
+\section{Architecture Globale}
+
+L'architecture du projet est divisée en deux modules distincts, conformément au sujet.
+
+\subsection{La librairie générique : \texttt{cartes}}
+Ce module est totalement indépendant. Il ne connaît pas les règles du Blackjack, ni tout autre aspect d'un jeux. Il fournit uniquement les briques de base à la réalisation du blackjack:
+\\
+\begin{itemize}
+    \item \textbf{Modèle :} \texttt{Carte}, \texttt{Paquet}, gestion des écouteurs.
+    \item \textbf{Vue :} Composants graphiques pour afficher un paquet.
+    \item \textbf{Utilitaire :} Une fabrique pour générer des jeux standards.
+\end{itemize}
+
+\subsection{Le module métier : \texttt{blackjack}}
+Ce module dépend de la librairie \texttt{cartes}. Il contient toute la logique du blackjack : calcul des points, gestion des tours, intelligence artificielle des robots et de la banque.
+
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{diagramme_packages.png} 
+    \fbox{\begin{minipage}{0.8\textwidth}
+        \centering
+        \vspace{2cm}
+        [INSÉRER ICI LE DIAGRAMME DE PACKAGES MONTRANT LA DÉPENDANCE BLACKJACK -> CARTES]
+        \vspace{2cm}
+    \end{minipage}}
+    \caption{Architecture globale et dépendances entre les modules}
+\end{figure}
+
+\section{Mise en oeuvre des Design Patterns}
+Pour répondre aux exigences, nous avons intégré six design patterns différents.
+
+\subsection{Pattern Factory (Fabrique)}
+\textbf{Problème :} La librairie \texttt{cartes} doit pouvoir générer différents types de paquets, car tout les jeux ont des spécificités  et cela sans que le code client n'ait à instancier les cartes une par une.
+
+\textbf{Solution :} Nous avons utilisé une classe abstraite \texttt{FabriqueJeu} et des implémentations concrètes.
+\begin{itemize}
+    \item \texttt{FabriqueJeu52} : Crée un jeu complet de 52 cartes.
+    \item \texttt{FabriqueJeu32} : Crée un jeu de 32 cartes (sans les 2 à 6).
+\end{itemize}
+
+\begin{lstlisting}[language=Java, caption=Utilisation de la Fabrique]
+FabriqueJeu fabrique = new FabriqueJeu52();
+Paquet paquet = fabrique.creerPaquet();
+\end{lstlisting}
+
+\subsection{Pattern Adapter (Adaptateur)}
+\textbf{Problème :} La classe \texttt{Carte} de la librairie est générique (As,roi). Le module \texttt{blackjack} a besoin d'une valeur numérique (10 ou 11). Il était impossible d'ajouter a \texttt{Carte} un méthode \texttt{getPointsBlackjack()}, cela briserait la séparation des modules.
+\newline
+\textbf{Solution :} Nous avons créé la classe \texttt{CarteBlackjack} qui "enveloppe" une \texttt{Carte}.
+\\
+\begin{lstlisting}[language=Java]
+public class CarteBlackjack {
+    private Carte carteAdaptee;
+    // ...
+    public int getPoints() {
+        if (carteAdaptee.getValeur().equals("Roi")) return 10;
+        // ...
+    }
+}
+\end{lstlisting}
+
+\subsection{Pattern Strategy (Stratégie)}
+\textbf{Problème :} Le joueur humain affronte des "robots". Le comportement de ces robots doit pouvoir changer (être prudent, agressif, ou suivre les règles du casino) sans modifier la classe \texttt{Joueur}.
+
+\textbf{Solution :} Nous avons défini une interface \texttt{InterfaceStrategy}. La classe \texttt{Banque} (et \texttt{JoueurOrdi}) possède une stratégie propre et interchangeable.
+\begin{itemize}
+    \item \texttt{StrategyNormal} : Tire à 16, reste à 17.
+    \item \texttt{StrategyPrudente} : S'arrête dès 13 points pour ne pas risquer de sauter.
+    \item \texttt{StrategyAvance} : Comme normal mais prend compte le nombre de cartedistribué.
+
+\end{itemize}
+
+\subsection{Pattern State (État)}
+\textbf{Problème :} Une partie de Blackjack ce déroule comme tel : Distribution $\rightarrow$ Tour Joueur $\rightarrow$ Tour Banque $\rightarrow$ Fin. Gérer cela avec des \texttt{if/else} n'est pas concevable.
+
+\textbf{Solution :} Le moteur de jeu (\texttt{PartieBlackjack}) délègue ses actions à un objet \texttt{EtatPartie}.
+\begin{itemize}
+    \item \texttt{EtatDistribution} : Distribue les cartes puis passe à l'état suivant.
+    \item \texttt{EtatJoueur} : Autorise "Tirer" et "Rester".
+    \item \texttt{EtatTourBanque} : Exécute l'IA de la banque automatiquement.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{diagramme_etats.png}
+    \fbox{\begin{minipage}{0.8\textwidth}
+        \centering
+        \vspace{2cm}
+        [INSÉRER ICI LE DIAGRAMME D'ÉTATS : Distribution -> Joueur -> Banque -> Fin]
+        \vspace{2cm}
+    \end{minipage}}
+    \caption{Diagramme d'états-transitions du moteur de jeu}
+\end{figure}
+
+\subsection{Pattern Proxy (Procuration)}
+\textbf{Problème :} Nous souhaitons protéger l'accès direct à la main d'un joueur.
+
+\textbf{Solution :} La classe \texttt{Joueur} n'instancie pas directement une \texttt{MainJoueurConcrete} mais passe par une \texttt{MainJoueurSecrete} (le Proxy) qui implémente la même interface.
+
+\subsection{Pattern Observer (Observateur)}
+\textbf{Problème :} L'interface graphique (Vue) doit se mettre à jour automatiquement dès qu'une carte est tirée ou que l'état du jeu change, sans que le Modèle ne connaisse la Vue.
+
+\textbf{Solution :} La classe \texttt{AbstractModeleEcoutable} permet aux Vues (\texttt{VueBlackjack}, \texttt{VueBlackjackConsole}) de s'abonner aux changements du modèle.
+
+\section{Algorithmes et Détails Techniques}
+
+\subsection{Gestion de la valeur des As}
+Ici on considère le calcul du score au Blackjack comme non trivial car l'As peut valoir 1 ou 11 selon ce qui arrange le joueur.
+Notre algorithme, implémenté dans \texttt{MainJoueurConcrete}, procède en deux temps :
+\begin{enumerate}
+    \item \textbf{Approche optimiste :} On calcule la somme en considérant que tous les As valent 11.
+    \item \textbf{Correction réaliste :} Si le total dépasse 21 et qu'il y a des As comptés comme 11, on les transforme en 1 (en retirant 10 points) jusqu'à repasser sous 21 ou ne plus avoir d'As à réduire.
+\end{enumerate}
+
+Cette approche garantit toujours le meilleur score possible pour le joueur.
+
+\section{Conclusion}
+Ce projet nous a permis d'appliquer la mise en place des patterns (Factory, State, Strategy...). Il nous a aussi permit de compremdre la dynamique d'une interface mvc avancé.
+
+
+\end{document}

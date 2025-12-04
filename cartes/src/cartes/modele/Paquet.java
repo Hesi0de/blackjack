@@ -9,10 +9,6 @@ import java.util.Random;
 
 import java.util.List;
 
-/**
- *
- * @author hervale211
- */
 public class Paquet extends AbstractModeleEcoutable{
     
     private ArrayList<Carte> cartes;

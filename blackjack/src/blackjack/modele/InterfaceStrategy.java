@@ -1,7 +1,9 @@
 package blackjack.modele;
 
+/////// PATTERN STRATEGY ////
+
 public interface InterfaceStrategy {
 
-    public boolean doitTiree(int valeurDesCarteEnMain, Joueur joueur);
+    public boolean doitTirer(int valeurDesCarteEnMain, Joueur joueur);
     
 }

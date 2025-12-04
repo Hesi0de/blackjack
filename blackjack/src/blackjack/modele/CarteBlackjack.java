@@ -2,6 +2,8 @@ package blackjack.modele;
 
 import cartes.modele.Carte;
 
+////// PATTERN ADAPTER //////
+
 public class CarteBlackjack {
     private Carte carteAdaptee;
 
@@ -9,8 +11,6 @@ public class CarteBlackjack {
         this.carteAdaptee = c;
     }
 
-    // J'ai renommé en getPoints() pour éviter la confusion avec getValeur() de la carte
-    // Mais si tu préfères getValeur(), change-le aussi dans MainJoueurConcrete !
     public int getPoints() {
         String v = carteAdaptee.getValeur();
         

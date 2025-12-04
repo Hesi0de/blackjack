@@ -2,6 +2,9 @@ package blackjack.modele.etat;
 
 import blackjack.modele.PartieBlackjack;
 
+//////// PATTERN STATE ////////
+
+
 public abstract class EtatPartie {
     protected PartieBlackjack partie;
     public EtatPartie (PartieBlackjack partie){
