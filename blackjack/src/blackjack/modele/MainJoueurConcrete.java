@@ -17,8 +17,8 @@ public class MainJoueurConcrete implements MainJoueur{
     }
 
     @Override
-    public void ajouter(Carte c) {
-        cartes.ajouteCarte(c);
+    public void ajouter(CarteBlackjack c) {
+        cartes.ajouteCarte(c.getCarteOriginale());
     }
 
     @Override
@@ -26,39 +26,35 @@ public class MainJoueurConcrete implements MainJoueur{
         return cartes;
     }
 
-    @Override
+   @Override
     public int getValeurMainTotale() {
-        
         int total = 0;
+        int nombreAs = 0;
 
         for (Carte c : cartes.getCartes()) {
-            switch (c.getValeur()) {
-                case "valet":
-                    total += 10;
-                    break;
-
-                case "dame":
-                    total += 10;
-                    break;
-
-                case "roi":
-                    total += 10;
-                    break;
-
-                case "as":
-                    if((total+11) > 21){
-                        total += 1;
-                    } else {
-                        total += 11;
-                    }
-                    break;
-                default:
-                    total += Integer.parseInt(c.getValeur());
+            
+            // ASTUCE DU PATTERN ADAPTER :
+            // On "habille" temporairement la carte générique en CarteBlackjack
+            // juste pour lui demander sa valeur en points !
+            CarteBlackjack adaptee = new CarteBlackjack(c);
+            int val = adaptee.getPoints();
+            total += val;
+            
+            if (val == 11) {
+                nombreAs++;
             }
         }
+
+        // Gestion intelligente des As :
+        // Tant qu'on saute (bust) et qu'il nous reste des As comptés comme 11,
+        // on les transforme en 1 (on retire 10 du total).
+        while (total > 21 && nombreAs > 0) {
+            total -= 10;
+            nombreAs--;
+        }
+
         return total;
     }
-
     @Override
     public boolean depasse() {
         return getValeurMainTotale() > 21;

@@ -36,6 +36,9 @@ public class Joueur{
         return this.main.depasse();
     }
 
-
+    public void recevoirCarte(CarteBlackjack c) {
+        // On suppose que l'interface MainJoueur a une méthode "ajouter"
+        this.main.ajouter(c); 
+    }
 
 }

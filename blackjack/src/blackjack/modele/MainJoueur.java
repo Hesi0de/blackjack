@@ -5,7 +5,7 @@ import cartes.modele.Paquet;
 
 public interface MainJoueur {
     
-    public void ajouter(Carte c);
+    public void ajouter(CarteBlackjack c);
 
     public Paquet getCartes();
 

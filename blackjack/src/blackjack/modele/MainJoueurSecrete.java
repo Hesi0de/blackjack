@@ -13,7 +13,7 @@ public class MainJoueurSecrete implements MainJoueur{
 
     //Délégation vers la Main concrete
     @Override
-    public void ajouter(Carte c) {
+    public void ajouter(CarteBlackjack c) {
         this.mainJ.ajouter(c);
     }
 

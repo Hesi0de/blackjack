@@ -1,6 +1,6 @@
 package blackjack.controleur;
 
-import blackjack.modele.PartieBlackjack;
+import blackjack.modele.*;
 import blackjack.vue.VueBlackjack;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 public class ControleurBlackjack {
     private PartieBlackjack modele;
     private VueBlackjack vue;
+    
 
     public ControleurBlackjack(PartieBlackjack modele, VueBlackjack vue) {
         this.modele = modele;
@@ -36,7 +37,7 @@ public class ControleurBlackjack {
             try {
                 modele.joueurTire();
                 vue.fireChange();
-                if (modele.getJoueur().getMain().isLoose()) {
+                if (modele.isLoose()) {
                     vue.afficher("Perdu ! Vous avez dépassé 21");
                 }
             } catch (IllegalStateException ex) {
@@ -61,8 +62,8 @@ public class ControleurBlackjack {
     }
 
     private void afficherResultatFinal(){
-        int scoreJ = modele.getJoueur().getMain().getScore();
-        int scoreB = modele.().getMain().getScore();
+        int scoreJ = modele.getJoueur().getMain().getValeurMainTotale();
+        int scoreB = modele.getBanque().getMain().getValeurMainTotale();
 
         if (scoreJ > 21){
             vue.afficher("La banque gagne (vous avez dépassé");

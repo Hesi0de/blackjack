@@ -12,12 +12,12 @@ public class MainClass {
 
         // 2. Création de la Vue (Interface graphique)
         // (Elle a besoin du modèle pour afficher les cartes via Observer, souvent)
-        VueBlackjackGraphique vue = new VueBlackjackGraphique(modele);
+        //VueBlackjackGraphique vue = new VueBlackjackGraphique(modele);
 
         // 3. Création du Contrôleur (Le lien entre les deux)
-        ControleurBlackjack controleur = new ControleurBlackjack(modele, vue);
+        //ControleurBlackjack controleur = new ControleurBlackjack(modele, vue);
 
         // 4. Lancement
-        vue.afficher();
+        //vue.afficher();
     }
 }

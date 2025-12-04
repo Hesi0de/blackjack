@@ -55,7 +55,9 @@ public class PartieBlackjack {
     public void joueurReste() {
         etatCourant.rester();
     }
-
+    public boolean isLoose(){
+        return joueur.isLoose();
+    }
     // --- Méthodes utilitaires pour les Etats ---
     public Carte piocher() {
         return paquet.piocher();

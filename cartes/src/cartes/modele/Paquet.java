@@ -1,8 +1,11 @@
 
 package cartes.modele;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Random;
+
+
 import java.util.List;
 
 
@@ -19,14 +22,16 @@ public class Paquet extends AbstractModeleEcoutable{
   
     @Override
     public String toString(){
+        StringBuilder sb = new StringBuilder();
         for(Carte c: cartes){
-            System.out.println(c);
+            sb.append(c.toString()).append("\n");
         }
-        return "";
+        return sb.toString();
     }
 
     public Carte piocher(){
         if (cartes.isEmpty()) return null;
+        fireChangement();
         return cartes.remove(0);
     }
 
