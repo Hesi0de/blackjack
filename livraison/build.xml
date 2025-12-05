@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ProjetCartesBlackjack" default="dist" basedir=".">
+
+    <!-- =================================================================== -->
+    <!-- DEFINITION DES PROPRIETES                                           -->
+    <!-- =================================================================== -->
+    <property name="src.cartes.dir"     value="cartes/src"/>
+    <property name="src.bj.dir"         value="blackjack/src"/>
+    
+    <property name="build.dir"          value="build"/>
+    <property name="build.cartes.dir"   value="${build.dir}/cartes"/>
+    <property name="build.bj.dir"       value="${build.dir}/blackjack"/>
+    
+    <property name="dist.dir"           value="dist"/>
+    <property name="doc.dir"            value="doc"/>
+
+    <!-- =================================================================== -->
+    <!-- NETTOYAGE (Supprime les anciens fichiers générés)                   -->
+    <!-- =================================================================== -->
+    <target name="clean" description="Nettoie les dossiers de construction">
+        <echo message="Nettoyage des dossiers build, dist et doc..."/>
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+        <delete dir="${doc.dir}"/>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- INITIALISATION (Crée les dossiers nécessaires)                      -->
+    <!-- =================================================================== -->
+    <target name="init" depends="clean">
+        <echo message="Création des répertoires..."/>
+        <mkdir dir="${build.cartes.dir}"/>
+        <mkdir dir="${build.bj.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${doc.dir}"/>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- COMPILATION DE LA LIBRAIRIE 'CARTES'                                -->
+    <!-- =================================================================== -->
+    <target name="compile-cartes" depends="init">
+        <echo message="Compilation de la librairie Cartes..."/>
+        <javac srcdir="${src.cartes.dir}" destdir="${build.cartes.dir}" includeantruntime="false" encoding="UTF-8">
+            <compilerarg value="-Xlint:unchecked"/>
+        </javac>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- PACKAGING DE 'CARTES.JAR'                                           -->
+    <!-- =================================================================== -->
+    <target name="jar-cartes" depends="compile-cartes">
+        <echo message="Création de cartes.jar..."/>
+        <jar destfile="${dist.dir}/cartes.jar" basedir="${build.cartes.dir}">
+            <manifest>
+                <attribute name="Implementation-Title" value="Librairie Cartes"/>
+                <attribute name="Implementation-Version" value="1.0"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- COMPILATION DE 'BLACKJACK' (Dépend de cartes.jar)                   -->
+    <!-- =================================================================== -->
+    <target name="compile-blackjack" depends="jar-cartes">
+        <echo message="Compilation du projet Blackjack..."/>
+        <!-- Note : On ajoute cartes.jar au classpath pour que Blackjack compile -->
+        <javac srcdir="${src.bj.dir}" destdir="${build.bj.dir}" includeantruntime="false" encoding="UTF-8">
+            <classpath>
+                <pathelement location="${dist.dir}/cartes.jar"/>
+            </classpath>
+        </javac>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- PACKAGING DE 'BLACKJACK.JAR' (Exécutable)                           -->
+    <!-- =================================================================== -->
+    <target name="dist" depends="compile-blackjack" description="Génère les exécutables">
+        <echo message="Création de blackjack.jar..."/>
+        <jar destfile="${dist.dir}/blackjack.jar" basedir="${build.bj.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="blackjack.MainClass"/>
+                <!-- IMPORTANT : On dit au jar où trouver la librairie cartes -->
+                <attribute name="Class-Path" value="cartes.jar"/>
+            </manifest>
+        </jar>
+        <echo message="--- SUCCÈS : Les JARs sont dans le dossier dist/ ---"/>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- GENERATION DE LA JAVADOC                                            -->
+    <!-- =================================================================== -->
+    <target name="javadoc" description="Génère la documentation">
+        <echo message="Génération de la Javadoc..."/>
+        <javadoc destdir="${doc.dir}" 
+                 author="true" 
+                 version="true" 
+                 use="true" 
+                 windowtitle="Documentation Blackjack"
+                 encoding="UTF-8"
+                 charset="UTF-8">
+            
+            <fileset dir="${src.cartes.dir}" defaultexcludes="yes">
+                <include name="**/*.java"/>
+            </fileset>
+            <fileset dir="${src.bj.dir}" defaultexcludes="yes">
+                <include name="**/*.java"/>
+            </fileset>
+            
+            <classpath>
+                <pathelement location="${dist.dir}/cartes.jar"/>
+            </classpath>
+        </javadoc>
+        <echo message="--- SUCCÈS : La documentation est dans le dossier doc/ ---"/>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- TÂCHE FINALE (Tout faire)                                           -->
+    <!-- =================================================================== -->
+    <target name="tout" depends="dist, javadoc">
+        <echo message="Construction complète terminée."/>
+    </target>
+
+    <!-- =================================================================== -->
+    <!-- EXECUTION (Pour tester)                                             -->
+    <!-- =================================================================== -->
+    <target name="run" depends="dist">
+        <java jar="${dist.dir}/blackjack.jar" fork="true"/>
+    </target>
+
+</project>

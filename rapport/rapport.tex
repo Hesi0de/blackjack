@@ -6,8 +6,8 @@
 
 % Gestion des langues et polices
 \usepackage[french, bidi=basic, provide=*]{babel}
-\babelprovide[import, onchar=ids fonts]{french}
-\babelfont{rm}{Noto Sans}
+%\babelprovide[import, onchar=ids fonts]{french}
+%\babelfont{rm}{Noto Sans}
 
 % Paquets additionnels
 \usepackage{listings}     % Pour le code source
@@ -45,8 +45,11 @@
 \lstset{style=mystyle}
 
 % --- INFO DOCUMENT ---
+
 \title{
     \vspace{2cm}
+    \includegraphics[width=0.4\textwidth]{uni.png} 
+
     \textbf{\Huge Méthodes de conception} \\
     \vspace{0.5cm}
     \Large Conception d'une librairie de Cartes et d'un jeu de Blackjack
@@ -96,7 +99,7 @@ Ce module dépend de la librairie \texttt{cartes}. Il contient toute la logique 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{depen.png}
+    \includegraphics[width=0.3\textwidth]{depen.png}
     \caption{Architecture globale et dépendances entre les modules}
 \end{figure}
 
@@ -135,7 +138,7 @@ public class CarteBlackjack {
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{adapter.png} 
+    \includegraphics[width=0.2\textwidth]{adapter.png} 
     \caption{Mise en œuvre de l'Adapter}
 \end{figure}
 
@@ -167,7 +170,7 @@ public class CarteBlackjack {
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{etat.png}
+    \includegraphics[width=0.2\textwidth]{etat.png}
     \caption{Diagramme d'états-transitions du moteur de jeu}
 \end{figure}
 

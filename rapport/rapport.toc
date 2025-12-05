@@ -1,0 +1,15 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Architecture Globale}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}La librairie générique : \texttt {cartes}}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Le module métier : \texttt {blackjack}}{3}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Mise en œuvre des Design Patterns}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Pattern Factory (Fabrique)}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Pattern Adapter (Adaptateur)}{4}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Pattern Strategy (Stratégie)}{4}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Pattern State (État)}{5}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Pattern Proxy (Procuration)}{5}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Pattern Observer (Observateur)}{6}{subsection.3.6}%
+\contentsline {section}{\numberline {4}Algorithmes et Détails Techniques}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Gestion de la valeur des As}{6}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Conclusion}{6}{section.5}%
